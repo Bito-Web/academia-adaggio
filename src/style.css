@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/*
+ * Tipografía self-hosted. Taviraj se mueve a src/assets/fonts para que Vite
+ * la hashee y la emita en el build; sólo se incluyen los pesos que usa el sitio.
+ */
+@font-face {
+  font-family: 'Taviraj';
+  src: url('./assets/fonts/Taviraj-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Taviraj';
+  src: url('./assets/fonts/Taviraj-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Taviraj';
+  src: url('./assets/fonts/Taviraj-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Taviraj';
+  src: url('./assets/fonts/Taviraj-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Taviraj';
+  src: url('./assets/fonts/Taviraj-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Taviraj', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --color-bordeaux: #ad0d27;
+  --color-bordeaux-dark: #7f0a1e;
+  --color-champagne: #fff0cf;
+  --color-champagne-soft: #fff8ea;
+  --color-brown: #bc7c74;
+  --color-ink: #2b1b1b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-champagne font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-bordeaux text-champagne;
+  }
+}
+
+/* SweetAlert2 hereda la tipografía de la marca. */
+.swal2-popup {
+  font-family: var(--font-sans);
+}
