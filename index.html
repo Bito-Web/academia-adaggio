@@ -11,7 +11,7 @@
     
     <title>Adaggio | Home</title>
 
-    <link rel="canonical" href="https://bito-web.github.io/academia-adaggio/">
+    <link rel="canonical" href="https://opencdn.site/adaggio/">
     <link rel="shortcut icon" href="./fav-icon.png">
 
     <!-- Styles -->
@@ -48,7 +48,10 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QGZG7QNDYK"></script>
     <script>
-        if (location.hostname === "bito-web.github.io") {
+        // Analytics sólo cuando el sitio se sirve desde su propia raíz (/adaggio/...).
+        // Se mira la ruta, no el hostname: la raíz es la carpeta donde vive este index.html.
+        const siteRoot = location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
+        if (siteRoot.endsWith("/adaggio/")) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
