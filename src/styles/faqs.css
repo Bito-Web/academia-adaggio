@@ -1,0 +1,36 @@
+/*
+ * Acordeón de FAQs con apertura suave.
+ *
+ * El sitio original mostraba las respuestas con display:none/block, así que no
+ * había nada que animar. Acá el bloque de respuestas siempre existe y se anima
+ * su alto con grid-template-rows (0fr → 1fr), sin medir alturas con JS.
+ */
+.faqs__container__questions .faqs__container__questions__answers {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.faqs__container__questions.open .faqs__container__questions__answers {
+    grid-template-rows: 1fr;
+}
+
+.faqs__container__questions .faqs__container__questions__answers > div {
+    overflow: hidden;
+}
+
+/* La visibilidad la maneja el alto del acordeón, no el display. */
+.faqs__container__questions .faqs__container__questions__answers p {
+    display: block;
+}
+
+.faqs__container__questions h4 {
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faqs__container__questions .faqs__container__questions__answers,
+    .faqs__container__questions h4 {
+        transition: none;
+    }
+}

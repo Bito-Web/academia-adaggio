@@ -22,7 +22,12 @@ const hovered = ref(null)
         @mouseleave="hovered = null"
       >
         <h4>{{ item.question }}</h4>
-        <p v-for="(answer, answerIndex) in item.answers" :key="answerIndex" v-html="answer.text"></p>
+
+        <div class="faqs__container__questions__answers">
+          <div>
+            <p v-for="(answer, answerIndex) in item.answers" :key="answerIndex" v-html="answer.text"></p>
+          </div>
+        </div>
       </div>
     </article>
   </section>

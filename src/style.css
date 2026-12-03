@@ -14,3 +14,6 @@
 @import './styles/slick.css';
 @import './styles/slick-theme.css';
 @import './styles/slider.css';
+
+/* Animación del acordeón de preguntas frecuentes */
+@import './styles/faqs.css';

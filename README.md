@@ -59,6 +59,9 @@ server.js                # cliente Node que usa OpenCDN (no se toca en el build)
 - **Mismo CSS.** `src/styles/legacy.css` es una copia del `style.css` anterior;
   sólo se ajustaron las rutas de las fuentes y una imagen de fondo.
 - **Font Awesome por CDN**, igual que antes (los iconos vienen del `data.json`).
+- **FAQs animadas**: el acordeón abre y cierra con una transición de 0,35 s
+  (`src/styles/faqs.css`); el original cambiaba de `display` de golpe. Respeta
+  `prefers-reduced-motion`.
 - **No se portó** el código de cookies/geolocalización del original: no dibujaba
   ninguna UI y pedía permisos de ubicación.
 - **El formulario de contacto** del original era código muerto (no se renderizaba
