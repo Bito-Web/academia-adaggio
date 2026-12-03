@@ -3,8 +3,9 @@
 Sitio de la Academia Adaggio (Valencia, Carabobo).
 
 - **Producción:** https://opencdn.site/adaggio/
-- **Rama `main`:** sitio estático original (HTML + CSS + jQuery), es lo que está publicado hoy.
-- **Rama `rebrand`:** migración a **Vue 3 + Vite + Tailwind CSS + SweetAlert2**.
+- **`main`:** sitio estático original (HTML + CSS + jQuery). Es lo que está publicado hoy.
+- **`rebrand`:** migración a **Vue 3 + Vite + Tailwind CSS + SweetAlert2** con el
+  **mismo diseño y contenido** que el sitio actual.
 
 ## Requisitos
 
@@ -15,58 +16,69 @@ Sitio de la Academia Adaggio (Valencia, Carabobo).
 
 ```bash
 npm install     # instalar dependencias
-npm run dev     # servidor de desarrollo en http://localhost:5173/adaggio/
+npm run dev     # http://localhost:5173/adaggio/
 npm run build   # build de producción en dist/
 npm run preview # previsualizar el build
 ```
 
-> El `base` está fijado en `/adaggio/` (`vite.config.js`), así que en desarrollo
-> el sitio vive en `http://localhost:5173/adaggio/`, igual que en producción.
+> `base` está fijado en `/adaggio/` (`vite.config.js`), igual que en producción.
 
 ## Estructura
 
 ```text
-index.html               # entry de Vite (canonical, OG, gtag)
+index.html               # entry de Vite (meta, canonical, gtag, Font Awesome CDN)
 src/
   main.js                # bootstrap de Vue
-  App.vue                # composición de secciones
-  style.css              # Tailwind + @font-face + tema de marca
-  assets/fonts/          # Taviraj (self-hosted, la hashea Vite)
-  components/            # una sección = un componente
+  App.vue                # composición de secciones + modal
+  style.css              # Tailwind (sin preflight) + CSS del sitio
+  styles/
+    legacy.css           # legacy/css/style.css portado (rutas de fuentes ajustadas)
+    slick.css            # CSS original de Slick (customizado por el sitio)
+    slick-theme.css      # flechas y dots del carrusel
+    slider.css           # base propia del carrusel + loader
+  assets/fonts/          # Taviraj (Black y BlackItalic, como el sitio original)
+  assets/slick/          # fuentes de flechas y ajax-loader.gif
+  components/            # una sección por componente + SiteModal + Preloader
   composables/           # useSiteData (fetch del JSON)
-  lib/                   # alerts (SweetAlert2) y contacto
-  utils/                 # assetUrl, decodeHtml
+  utils/                 # assetUrl
 public/
   json/data.json         # contenido del sitio
   assets/                # imágenes optimizadas (WebP + logos reducidos)
-  fav-icon.png
+  fav-icon.png, ajax-loader.gif
 media/referencia/        # material viejo que no se publica (ver media/README.md)
 legacy/                  # implementación anterior, sólo referencia
 server.js                # cliente Node que usa OpenCDN (no se toca en el build)
 ```
 
-## Contenido
+## Diferencias con el sitio original
 
-El contenido sigue viviendo en `public/json/data.json` con la misma estructura
-que antes (`header`, `sections`, `footer`). `useSiteData()` lo carga con
-`fetch(import.meta.env.BASE_URL + 'json/data.json')`.
-
-Las rutas de imágenes dentro del JSON son relativas (`./assets/images/...`) y se
-resuelven con `assetUrl()`, que les agrega el `base` del sitio.
+- **Sin jQuery ni Slick.** `src/components/ui/SlickCarousel.vue` reproduce el
+  markup (`.slick-slider`, `.slick-track`, `.slick-slide`, dots y flechas) y el
+  comportamiento (autoplay 5 s, responsive en 991/768 px), así que el CSS
+  original sigue aplicando igual.
+- **Mismo CSS.** `src/styles/legacy.css` es una copia del `style.css` anterior;
+  sólo se ajustaron las rutas de las fuentes y una imagen de fondo.
+- **Font Awesome por CDN**, igual que antes (los iconos vienen del `data.json`).
+- **No se portó** el código de cookies/geolocalización del original: no dibujaba
+  ninguna UI y pedía permisos de ubicación.
+- **El formulario de contacto** del original era código muerto (no se renderizaba
+  en la página), así que queda pendiente para cuando llegue el contenido nuevo.
+- **SweetAlert2** está instalado y `src/lib/alerts.js` queda listo, sin uso
+  todavía: lo va a usar el rediseño.
 
 ## Deploy en OpenCDN
 
 El sitio se sirve desde `/server/www/opencdn_site/adaggio/`; `server.js` es el
-cliente Node que OpenCDN levanta y que sirve los estáticos con fallback SPA.
+cliente Node que levanta OpenCDN y sirve los estáticos con fallback SPA.
 
 ```bash
 npm run build
-rsync -av --delete --exclude server.js dist/ usuario@servidor:/server/www/opencdn_site/adaggio/
+rsync -av --delete --exclude server.js dist/ ssh-remote:/server/www/opencdn_site/adaggio/
 ```
 
-Importante: **no borrar `server.js`** de esa carpeta (por eso el `--exclude`).
-OpenCDN detecta el cliente en segundos, sin reiniciar el contenedor.
+Importante: se copia **`dist/`**, no el código fuente, y **no borrar
+`server.js`** (por eso el `--exclude`).
 
 ## Estado
 
-Ver [MIGRATION.md](MIGRATION.md) para el checklist de la renovación.
+Ver [MIGRATION.md](MIGRATION.md).

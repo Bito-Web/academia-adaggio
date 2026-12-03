@@ -1,0 +1,88 @@
+/*
+ * Base del carrusel. Reproduce el markup y el layout de Slick (pista flexible
+ * + translate) para reutilizar los estilos de slick.css, slick-theme.css y
+ * legacy.css sin arrastrar jQuery.
+ */
+.slick-slider {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slick-list {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.slick-track {
+    position: relative;
+    top: 0;
+    left: 0;
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    will-change: transform;
+}
+
+.slick-track::before,
+.slick-track::after {
+    content: none;
+}
+
+.slick-track.slick-animating {
+    transition: transform 0.5s ease;
+}
+
+.slick-slide {
+    display: block;
+    float: none;
+    height: auto;
+    min-height: 1px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* En el sitio original las imágenes de los banners eran los slides (sin
+   wrapper), así que `.slick-slide img` no les aplicaba. Repetimos eso. */
+.banners__container .slick-slide img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    max-height: 90vh;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center center;
+}
+
+@media (max-width: 991px) {
+    .banners__container .slick-slide img {
+        max-height: 60vh;
+    }
+}
+
+/* Precarga (réplica del loader del index original) */
+.loader {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: white;
+}
+
+.loader.show {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    z-index: 1000000;
+}

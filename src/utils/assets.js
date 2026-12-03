@@ -1,5 +1,3 @@
-import { computed, ref } from 'vue'
-
 const BASE_URL = import.meta.env.BASE_URL
 
 /**
@@ -18,15 +16,4 @@ export function assetUrl(path) {
  */
 export function publicUrl(path) {
   return assetUrl(path)
-}
-
-/**
- * Estado local que se recalcula cuando cambia la base del sitio.
- * Placeholder para futuras variantes (ej. imágenes por breakpoint).
- */
-export function useBaseUrl() {
-  const base = ref(BASE_URL)
-  const basePath = computed(() => base.value.replace(/\/$/, ''))
-
-  return { base, basePath }
 }
