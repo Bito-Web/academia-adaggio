@@ -23,7 +23,10 @@ está publicado en https://opencdn.site/adaggio/).
       `server.js` del cliente, Cloudflare Worker o servicio externo; se configura
       con `VITE_CONTACT_ENDPOINT`
 - [ ] Analítica de eventos (clicks en WhatsApp, envíos de formulario)
-- [ ] Optimizar imágenes: hoy hay ~72 MB y PNG de más de 1 MB → WebP/AVIF + `srcset`
+- [x] Optimizar imágenes: 11,5 MB → 2,2 MB usando Filee CLI (banners/ilustración a
+      WebP, logos PNG reducidos a 1/4) y lo no usado se movió a `media/referencia/`
+      (55,8 MB fuera del build). Pendiente: nuevas imágenes del rediseño, `srcset`
+      y AVIF si hace falta más ahorro
 - [ ] SEO: `description`/OG por sección, `sitemap.xml`, `robots.txt`
 - [ ] Accesibilidad: foco visible, contraste, navegación por teclado en galería/menú
 - [ ] Sanitizar HTML si el contenido deja de ser estático (`v-html` en galería y privacidad)

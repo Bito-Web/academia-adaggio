@@ -38,8 +38,9 @@ src/
   utils/                 # assetUrl, decodeHtml
 public/
   json/data.json         # contenido del sitio
-  assets/                # imágenes (mismas rutas que antes)
+  assets/                # imágenes optimizadas (WebP + logos reducidos)
   fav-icon.png
+media/referencia/        # material viejo que no se publica (ver media/README.md)
 legacy/                  # implementación anterior, sólo referencia
 server.js                # cliente Node que usa OpenCDN (no se toca en el build)
 ```

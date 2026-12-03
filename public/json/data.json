@@ -39,27 +39,27 @@
             "title": "Banners",
             "images": [
                 {
-                    "src": "./assets/images/banners/banner_1.png",
+                    "src": "./assets/images/banners/banner_1.webp",
                     "alt": "Banner"
                 },
                 {
-                    "src": "./assets/images/banners/banner_2.png",
+                    "src": "./assets/images/banners/banner_2.webp",
                     "alt": "Banner"
                 },
                 {
-                    "src": "./assets/images/banners/banner_3.png",
+                    "src": "./assets/images/banners/banner_3.webp",
                     "alt": "Banner"
                 },
                 {
-                    "src": "./assets/images/banners/banner_4.png",
+                    "src": "./assets/images/banners/banner_4.webp",
                     "alt": "Banner"
                 },
                 {
-                    "src": "./assets/images/banners/banner_5.png",
+                    "src": "./assets/images/banners/banner_5.webp",
                     "alt": "Banner"
                 },
                 {
-                    "src": "./assets/images/banners/banner_6.png",
+                    "src": "./assets/images/banners/banner_6.webp",
                     "alt": "Banner"
                 }
             ]
@@ -67,7 +67,7 @@
         "about_us": {
             "title": "About Us",
             "image": {
-                "src": "./assets/images/about-us/about-us_1.png",
+                "src": "./assets/images/about-us/about-us_1.webp",
                 "alt": ""
             },
             "content": {
@@ -100,7 +100,7 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_2.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_2.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -108,11 +108,11 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_4.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_4.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_5.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_5.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -128,29 +128,29 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_9.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_9.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_10.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_10.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_11.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_11.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/1/gallery_12.jpeg",
+                            "src": "./assets/images/gallery/1/gallery_12.webp",
                             "alt": "Evento xxx-xxx"
                         }
                     ]
                 },
                 {
                     "title": "Evento 2",
-                    "cover": "./assets/images/gallery/2/gallery_1.jpeg",
+                    "cover": "./assets/images/gallery/2/gallery_1.webp",
                     "images": [
                         {
-                            "src": "./assets/images/gallery/2/gallery_1.jpeg",
+                            "src": "./assets/images/gallery/2/gallery_1.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -158,7 +158,7 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/2/gallery_3.jpeg",
+                            "src": "./assets/images/gallery/2/gallery_3.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -173,10 +173,10 @@
                 },
                 {
                     "title": "Evento 3",
-                    "cover": "./assets/images/gallery/3/gallery_1.jpeg",
+                    "cover": "./assets/images/gallery/3/gallery_1.webp",
                     "images": [
                         {
-                            "src": "./assets/images/gallery/3/gallery_1.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_1.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -184,31 +184,31 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_3.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_3.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_4.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_4.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_5.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_5.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_6.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_6.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_7.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_7.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_8.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_8.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_9.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_9.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
@@ -236,7 +236,7 @@
                             "alt": "Evento xxx-xxx"
                         },
                         {
-                            "src": "./assets/images/gallery/3/gallery_16.jpeg",
+                            "src": "./assets/images/gallery/3/gallery_16.webp",
                             "alt": "Evento xxx-xxx"
                         },
                         {
